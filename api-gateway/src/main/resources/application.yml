@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: users
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/users/**,/api/auth/**
+            - id: workouts
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/workouts/**
+            - id: coach
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/coach/**

@@ -1,0 +1,29 @@
+services:
+  kafka:
+    image: apache/kafka:4.1.0
+    ports:
+      - "9092:9092"
+
+  user-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: userdb
+      POSTGRES_PASSWORD: secret   # for local practice only
+    ports:
+      - "5433:5432"
+    volumes:
+      - user-data:/var/lib/postgresql/data
+
+  workout-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: workoutdb
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5434:5432"
+    volumes:
+      - workout-data:/var/lib/postgresql/data
+
+volumes:
+  user-data:
+  workout-data:
